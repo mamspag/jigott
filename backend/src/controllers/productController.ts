@@ -115,3 +115,57 @@ export const getRecommendations = async (req: Request, res: Response) => {
     res.status(500).json({ error: 'Failed to fetch recommendations' });
   }
 };
+
+export const getReviews = async (req: Request, res: Response) => {
+  try {
+    const { slug } = req.params;
+    
+    const product = await prisma.product.findUnique({
+      where: { slug: slug as string }
+    });
+    if (!product) return res.status(404).json({ error: 'Product not found' });
+
+    const reviews = await prisma.review.findMany({
+      where: { productId: product.id },
+      include: {
+        user: {
+          select: { fullName: true }
+        }
+      },
+      orderBy: { createdAt: 'desc' }
+    });
+    res.json(reviews);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch reviews' });
+  }
+};
+
+export const addReview = async (req: Request, res: Response) => {
+  try {
+    const { slug } = req.params;
+    const { rating, comment } = req.body;
+    const userId = (req as any).user?.id || null;
+
+    const product = await prisma.product.findUnique({
+      where: { slug: slug as string }
+    });
+    if (!product) return res.status(404).json({ error: 'Product not found' });
+
+    const review = await prisma.review.create({
+      data: {
+        productId: product.id,
+        userId,
+        rating: Number(rating),
+        comment
+      },
+      include: {
+        user: {
+          select: { fullName: true }
+        }
+      }
+    });
+    res.status(201).json(review);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to add review' });
+  }
+};
