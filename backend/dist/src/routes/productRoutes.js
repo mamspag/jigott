@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const productController_1 = require("../controllers/productController");
+const searchController_1 = require("../controllers/searchController");
+const optionalAuthMiddleware_1 = require("../middlewares/optionalAuthMiddleware");
+const router = (0, express_1.Router)();
+router.get('/search', searchController_1.searchProducts);
+router.get('/offers', productController_1.getOffers);
+router.get('/recommendations', optionalAuthMiddleware_1.optionalAuthMiddleware, productController_1.getRecommendations);
+router.get('/:slug/reviews', productController_1.getReviews);
+router.post('/:slug/reviews', optionalAuthMiddleware_1.optionalAuthMiddleware, productController_1.addReview);
+router.get('/', productController_1.getProducts);
+router.get('/:slug', productController_1.getProductBySlug);
+exports.default = router;
