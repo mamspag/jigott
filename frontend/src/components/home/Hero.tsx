@@ -7,7 +7,7 @@ import { motion } from 'framer-motion';
 
 export const Hero = () => {
   // Animation variants
-  const staggerContainer: import('framer-motion').Variants = {
+  const staggerContainer: any = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
@@ -17,7 +17,7 @@ export const Hero = () => {
     }
   };
 
-  const fadeUpVariant: import('framer-motion').Variants = {
+  const fadeUpVariant: any = {
     hidden: { opacity: 0, y: 30 },
     show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 50, damping: 15 } }
   };

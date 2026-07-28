@@ -5,7 +5,7 @@ import styles from './BrandPhilosophy.module.css';
 import { motion, Variants } from 'framer-motion';
 
 export const BrandPhilosophy = () => {
-  const containerVariants: Variants = {
+  const containerVariants: any = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
@@ -13,12 +13,12 @@ export const BrandPhilosophy = () => {
     }
   };
 
-  const itemVariants: Variants = {
+  const itemVariants: any = {
     hidden: { opacity: 0, y: 30 },
     show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 50 } }
   };
 
-  const imageVariants: Variants = {
+  const imageVariants: any = {
     hidden: { opacity: 0, scale: 0.95 },
     show: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: "easeOut" } }
   };

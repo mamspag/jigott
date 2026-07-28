@@ -7,7 +7,7 @@ import { motion } from 'framer-motion';
 const MotionLink = motion(Link as any);
 
 export const CategoryGrid = () => {
-  const containerVariants: import('framer-motion').Variants = {
+  const containerVariants: any = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
@@ -17,7 +17,7 @@ export const CategoryGrid = () => {
     }
   };
 
-  const itemVariants: import('framer-motion').Variants = {
+  const itemVariants: any = {
     hidden: { opacity: 0, y: 20 },
     show: { 
       opacity: 1, 
