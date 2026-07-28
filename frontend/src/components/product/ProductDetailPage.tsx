@@ -22,6 +22,7 @@ interface Variant {
 
 interface Product {
   id: number;
+  slug?: string;
   name: string;
   description: string;
   category: string;

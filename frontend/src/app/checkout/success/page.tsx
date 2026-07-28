@@ -1,10 +1,10 @@
 "use client";
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CheckCircle } from 'lucide-react';
 
-export default function CheckoutSuccessPage() {
+function CheckoutSuccessContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const orderId = searchParams.get('orderId') || searchParams.get('session_id');
@@ -39,5 +39,13 @@ export default function CheckoutSuccessPage() {
         Volver a la tienda
       </button>
     </div>
+  );
+}
+
+export default function CheckoutSuccessPage() {
+  return (
+    <Suspense fallback={<div>Cargando...</div>}>
+      <CheckoutSuccessContent />
+    </Suspense>
   );
 }

@@ -2,10 +2,10 @@
 import React from 'react';
 import styles from './BrandPhilosophy.module.css';
 
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 
 export const BrandPhilosophy = () => {
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
@@ -13,12 +13,12 @@ export const BrandPhilosophy = () => {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
     show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 50 } }
   };
 
-  const imageVariants = {
+  const imageVariants: Variants = {
     hidden: { opacity: 0, scale: 0.95 },
     show: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: "easeOut" } }
   };

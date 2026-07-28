@@ -41,7 +41,7 @@ export const DiscountedProducts = () => {
 
   if (products.length === 0) return null;
 
-  const containerVariants = {
+  const containerVariants: import('framer-motion').Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
@@ -49,7 +49,7 @@ export const DiscountedProducts = () => {
     }
   };
 
-  const cardVariants = {
+  const cardVariants: import('framer-motion').Variants = {
     hidden: { opacity: 0, y: 50, rotateX: -15 },
     show: { 
       opacity: 1, 
