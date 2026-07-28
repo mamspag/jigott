@@ -1,0 +1,302 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 40px;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.rightColumn {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+
+.section {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #111;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formGroup label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.formGroup input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: #000;
+}
+
+/* Payment Methods */
+.paymentOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.paymentOption {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.paymentOption:hover {
+  border-color: #666;
+}
+
+.paymentOption.selected {
+  border-color: #000;
+  background: #fafafa;
+}
+
+.paymentOption input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #000;
+  cursor: pointer;
+}
+
+.paymentLabel {
+  display: flex;
+  flex-direction: column;
+}
+
+.paymentLabel strong {
+  font-size: 1rem;
+}
+
+.paymentLabel span {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Order Summary */
+.summarySection {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.summarySection h3 {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.summaryItems {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.summaryItem {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.summaryImage {
+  width: 60px;
+  height: 60px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.summaryImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.summaryDetails {
+  flex: 1;
+}
+
+.summaryDetails h4 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.summaryDetails p {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.summaryPrice {
+  font-weight: 600;
+}
+
+.totals {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Coupons */
+.couponSection {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  border-top: 1px dashed #ccc;
+  padding-top: 20px;
+}
+
+.couponInputGroup {
+  display: flex;
+  gap: 10px;
+}
+
+.couponInputGroup input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.couponBtn {
+  padding: 0 15px;
+  background: #000;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.couponBtn:disabled {
+  background: #999;
+}
+
+.couponSuccess {
+  color: #10B981;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+.couponError {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+.discountRow {
+  color: #10B981;
+}
+
+.totalsRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  color: #555;
+}
+
+.totalsRow.grandTotal {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #000;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #ccc;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 18px;
+  font-size: 1.1rem;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: background 0.2s;
+  font-weight: 600;
+}
+
+.submitBtn:hover {
+  background: #333;
+}
+
+.submitBtn:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.error {
+  color: red;
+  margin-bottom: 15px;
+  background: #ffebee;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .rightColumn {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+  .fullWidth {
+    grid-column: 1;
+  }
+}

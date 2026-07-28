@@ -1,0 +1,222 @@
+.heroContainer {
+  position: relative;
+  width: 100%;
+  min-height: 85vh;
+  background-color: #fcfcfc;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 var(--spacing-xl) 80px var(--spacing-xl);
+  z-index: 10;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 20, 147, 0.1);
+  color: var(--color-accent-pink);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-lg);
+  width: max-content;
+}
+
+.heroContent h1 {
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1.05;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-main);
+  letter-spacing: -0.03em;
+}
+
+.heroContent p {
+  font-size: 1.2rem;
+  max-width: 480px;
+  margin-bottom: var(--spacing-xl);
+  color: var(--color-gray);
+  line-height: 1.6;
+}
+
+.actionGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.ctaBtn {
+  padding: 18px 40px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  background-color: var(--color-accent-pink);
+  box-shadow: 0 10px 20px rgba(255, 20, 147, 0.2);
+}
+
+.ctaBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px rgba(255, 20, 147, 0.3);
+  opacity: 1;
+}
+
+.ctaBtnSecondary {
+  padding: 18px 40px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  background-color: transparent;
+  color: var(--color-text-main);
+  border: 2px solid var(--color-text-main);
+  transition: all 0.3s ease;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.ctaBtnSecondary:hover {
+  background-color: var(--color-text-main);
+  color: white;
+}
+
+.subtext {
+  font-size: 0.9rem;
+  color: var(--color-gray);
+  font-weight: 500;
+}
+
+.heroImageWrapper {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroModel {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  /* Add a soft gradient mask to blend with the background */
+  mask-image: linear-gradient(to right, transparent, black 15%);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%);
+}
+
+.floatingElement {
+  position: absolute;
+  bottom: 20%;
+  left: -5%;
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.floatingElement p {
+  font-size: 1.2rem;
+  margin: 0;
+  color: var(--color-text-main);
+}
+
+.floatingElement strong {
+  color: var(--color-accent-blue);
+  font-weight: 600;
+}
+
+.marqueeContainer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background-color: var(--color-text-main);
+  color: white;
+  padding: 12px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee {
+  display: inline-block;
+  animation: scrollText 30s linear infinite;
+}
+
+.marquee span {
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  margin-right: 50px;
+}
+
+@keyframes scrollText {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 1024px) {
+  .heroContent h1 {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroContainer {
+    min-height: auto;
+  }
+  .heroGrid {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .heroImageWrapper {
+    height: 45vh;
+    width: 100%;
+  }
+  .heroModel {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .floatingElement {
+    left: 10px;
+    bottom: 20px;
+    padding: 10px 20px;
+  }
+  .floatingElement p {
+    font-size: 1rem;
+  }
+  .heroContent {
+    padding: 30px 20px 80px 20px;
+    text-align: center;
+    align-items: center;
+  }
+  .heroContent h1 {
+    font-size: 2.2rem;
+    line-height: 1.1;
+  }
+  .heroContent p {
+    font-size: 1.05rem;
+  }
+  .actionGroup {
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+  }
+  .ctaBtn, .ctaBtnSecondary {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1rem;
+  }
+}

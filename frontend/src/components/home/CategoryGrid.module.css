@@ -1,0 +1,120 @@
+.section {
+  padding: var(--spacing-xl) 0;
+  background-color: #fafafa;
+}
+
+.title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  font-weight: 300;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 250px;
+  gap: var(--spacing-md);
+}
+
+.bentoItem {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--color-text-main);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.bentoItem:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.bentoItem:hover .image {
+  transform: scale(1.05);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.label {
+  position: absolute;
+  bottom: var(--spacing-md);
+  left: var(--spacing-md);
+  right: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-radius: 12px;
+}
+
+.label h3 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.label p {
+  font-size: 0.9rem;
+  color: var(--color-text-main);
+}
+
+/* Grid Spans */
+.large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.medium {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.small {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.bgAccent {
+  background-color: var(--color-accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-text-main);
+}
+
+.textContent h3 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.arrow {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 1.5rem;
+  transition: transform var(--transition-speed);
+}
+
+.bentoItem:hover .arrow {
+  transform: translateX(10px);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0;
+  }
+  .title {
+    font-size: 2rem;
+  }
+  .bentoGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 200px;
+  }
+  .large, .medium, .small {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
